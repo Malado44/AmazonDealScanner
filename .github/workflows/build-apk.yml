@@ -17,10 +17,7 @@ jobs:
 
       - name: Find and extract ZIP
         run: |
-          ZIP_FILE=$(find . -maxdepth 1 -type f -iname "*.zip" | head -n 1)
-          if [ -z "$ZIP_FILE" ]; then
-            echo "Keine ZIP-Datei im Repository gefunden!"
-            exit 1
+          ZIP_FILE="AmazonDealScanner-mit-Suche.zip"
           fi
           mkdir project
           unzip -q "$ZIP_FILE" -d project

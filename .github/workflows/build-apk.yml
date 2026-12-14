@@ -15,13 +15,15 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Find and extract ZIP
+      - name: Check and extract project ZIP
         run: |
           ZIP_FILE="AmazonDealScanner-mit-Suche.zip"
+
           if [ ! -f "$ZIP_FILE" ]; then
-            echo "Neue Projekt-ZIP nicht gefunden!"
+            echo "Projekt-ZIP nicht gefunden!"
             exit 1
           fi
+
           mkdir project
           unzip -q "$ZIP_FILE" -d project
 
@@ -36,7 +38,7 @@ jobs:
         with:
           gradle-version: "8.9"
 
-      - name: Build APK
+      - name: Build Android APK
         run: gradle -p project --no-daemon assembleDebug
 
       - name: Upload APK

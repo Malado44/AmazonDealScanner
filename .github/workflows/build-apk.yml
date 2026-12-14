@@ -15,16 +15,16 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Check and extract project ZIP
+      - name: Check project ZIP
         run: |
           ZIP_FILE="AmazonDealScanner-mit-Suche.zip"
 
           if [ ! -f "$ZIP_FILE" ]; then
-            echo "Projekt-ZIP nicht gefunden!"
+            echo "FEHLER: Projekt-ZIP nicht gefunden!"
             exit 1
           fi
 
-          mkdir project
+          mkdir -p project
           unzip -q "$ZIP_FILE" -d project
 
       - name: Set up Java 17
@@ -32,6 +32,7 @@ jobs:
         with:
           distribution: temurin
           java-version: "17"
+          cache: gradle
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4

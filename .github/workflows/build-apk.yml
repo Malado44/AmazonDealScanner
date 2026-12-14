@@ -18,6 +18,9 @@ jobs:
       - name: Find and extract ZIP
         run: |
           ZIP_FILE="AmazonDealScanner-mit-Suche.zip"
+          if [ ! -f "$ZIP_FILE" ]; then
+            echo "Neue Projekt-ZIP nicht gefunden!"
+            exit 1
           fi
           mkdir project
           unzip -q "$ZIP_FILE" -d project
